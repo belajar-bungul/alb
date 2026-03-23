@@ -1,0 +1,128 @@
+.face-camera-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.face-camera-wrapper video {
+    width: min(90vw, 420px);
+    height: min(60vh, 560px);
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #fff;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    margin-bottom: 20px;
+}
+
+.face-status-indicator {
+    padding: 12px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 250px;
+    transition: all 0.3s ease;
+}
+
+.status-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 2px solid #10b981;
+}
+
+.status-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #ef4444;
+}
+
+.status-info {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 2px solid #3b82f6;
+}
+
+.status-ready {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 2px solid #f59e0b;
+}
+
+.status-scanning {
+    background-color: #f3e8ff;
+    color: #5b21b6;
+    border: 2px solid #8b5cf6;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.face-button-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.face-scan-button,
+.face-cancel-button {
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.face-scan-button {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.face-scan-button:hover:not(:disabled) {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.face-scan-button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.face-cancel-button {
+    background-color: #6b7280;
+    color: white;
+}
+
+.face-cancel-button:hover {
+    background-color: #4b5563;
+    transform: translateY(-2px);
+}
+
+.face-camera-wrapper::after {
+    /* content: "Posisikan wajah di tengah area"; */
+    position: absolute;
+    bottom: 180px;
+    color: #fff;
+    font-size: 14px;
+    opacity: 0.8;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 16px;
+    border-radius: 20px;
+}

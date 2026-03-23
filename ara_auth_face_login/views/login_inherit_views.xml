@@ -1,0 +1,18 @@
+<odoo>
+	<template id="face_employee_login" inherit_id="web.login">
+		<xpath expr="//div[hasclass('oe_login_buttons')]" position="after">
+			<em class="d-block text-center text-muted small my-1">- or -</em>
+			<div class="text-center mt-2">
+			<button type="button" class="btn btn-link btn-sm face_login_link p-0 border-0">
+				Log in with Face
+			</button>
+			</div>
+		</xpath>
+
+
+		<xpath expr="//input[@name='redirect']" position="before">
+			<input type="hidden" name="face_token"/>
+			<input type="hidden" name="type"/>
+		</xpath>
+	</template>
+</odoo>

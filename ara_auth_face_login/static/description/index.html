@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Login With AI Identification - Odoo Module by ARA SOFT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #475569;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Module Card */
+        .module-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            margin-bottom: 48px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #eef2ff;
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+        }
+
+        .module-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+        }
+
+        .module-info h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .module-meta {
+            display: flex;
+            gap: 24px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        /* Grid Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .info-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+
+        .info-card p {
+            color: #334155;
+            margin-bottom: 20px;
+        }
+
+        /* Steps */
+        .steps-container {
+            background: #f8fafc;
+            border-radius: 32px;
+            padding: 32px;
+            margin-bottom: 48px;
+        }
+
+        .steps-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #0f172a;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .step {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* Screenshot Gallery */
+        .gallery {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            margin-bottom: 48px;
+        }
+
+        .gallery h3 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .screenshot-item {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .screenshot-img {
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            border-radius: 16px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: 12px;
+            color: #4f46e5;
+        }
+
+        .screenshot-item p {
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .small-note {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        /* CTA Button */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 48px;
+            padding: 48px 32px;
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .odoo-btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 14px 36px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            margin-top: 24px;
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .odoo-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Face Login With AI Identification</h1>
+            <p class="subtitle">AI-Powered Facial Recognition for secure and convenient Odoo authentication</p>
+        </div>
+
+        <!-- Module Overview Card -->
+        <div class="module-card">
+            <p style="font-size: 1.05rem; margin-bottom: 8px;"><strong>Password-free login, just with your face.</strong> This module leverages <strong>Face-api.js</strong> and AI models (SSD Mobilenetv1, Face Recognition Net) to recognize Odoo users in real-time through your device camera.</p>
+        </div>
+        <br/>
+        <!-- WHY USE THIS MODULE & BENEFITS -->
+        <div class="grid-2">
+            <div class="info-card">
+                <h3>Why choose this module?</h3>
+                <p>✔️ <strong>Biometric Security:</strong> Your face as an access key that is difficult to forge.<br>
+                ✔️ <strong>Productivity:</strong> Login in just 2 seconds without typing passwords.<br>
+                ✔️ <strong>User Data Integration:</strong> Captures face data from user photo in Odoo.<br>
+                ✔️ <strong>Modern AI Technology:</strong> Uses face-api.js, lightweight and accurate.<br>
+                ✔️ <strong>No Additional Hardware:</strong> Simply use your laptop or mobile webcam.<br>
+                ✔️ <strong>Fully compatible with enterprise & community editions.</strong><br>
+                ✔️ <strong>Reduces Forgotten Passwords:</strong> Eliminates the hassle of password resets.<br>
+                ✔️ <strong>UX Modernization:</strong> Gives your company a cutting-edge technology impression.<br></p>
+            </div>
+        </div>
+        <br/>
+
+        <!-- HOW TO USE (STEP BY STEP) -->
+        <div class="steps-container">
+            <div class="steps-title">📖 How to Use Face Login Module</div>
+            <div class="steps-grid">
+                <div class="step">
+                    <h4>1. Install & Configure</h4>
+                    <p>Install the module from Odoo Apps. Make sure internal users are activated in Users & Companies menu.</p>
+                </div>
+                <div class="step">
+                    <h4>2. Upload User Face Photo</h4>
+                    <p>For each user, upload a clear face photo (jpeg/png format). The module will store vector representation (descriptor) for AI matching. Faces are stored securely in your Odoo database.</p>
+                    <img class="col-md-10" src="/1.png" />
+
+                </div>
+                <div class="step">
+                    <h4>3. Activate Face Login on Login Page</h4>
+                    <p>On Odoo login page, a "Login with Face" button will appear. Click it, and the system will request camera access.</p>
+                    <img class="col-md-10" src="/2.png" />
+                </div>
+                <div class="step">
+                    <h4>4. Scan & Verify Face</h4>
+                    <p>Point your face toward the camera. AI will detect, extract facial landmarks, and match with user data. If matched, login happens automatically without entering a password.</p>
+                    <img class="col-md-10" src="/4.png" />
+                    <img class="col-md-10" src="/5.png" />
+
+
+                </div>
+                <div class="step">
+                    <h4>5. Fallback to Regular Password</h4>
+                    <p>If face is not recognized (e.g., poor lighting), the system still provides the standard login form with username/password.</p>
+                    <img class="col-md-10" src="/3.png" />
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 32px; background: #eef2ff; padding: 12px; border-radius: 60px; font-size: 14px;">
+                💡 <strong>Tip:</strong> Ensure your face is clearly visible, avoid sunglasses, and use in well-lit environments for highest accuracy.
+            </p>
+        </div>
+
+        <!-- SUPPORT & INFO -->
+        <div class="footer">
+            <p>© 2026 ARA SOFT - Face Login With AI Identification Module | Odoo Apps Ready</p>
+        </div>
+    </div>
+</body>
+</html>
