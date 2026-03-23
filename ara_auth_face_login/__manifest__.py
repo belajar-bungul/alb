@@ -19,4 +19,5 @@
 	"installable": True,
     "price" : 74.35,
     "currency" : "USD",
+    "images": ['static/description/banner.gif'],
 }
